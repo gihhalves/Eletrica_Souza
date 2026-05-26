@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elétrica Souza | Eletricista Profissional</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --amarelo: #ffc300;
+            --amarelo-hover: #ffcd1f;
+            --dark: #000814;
+            --dark-2: #001d3d;
+            --gray: #f5f5f5;
+            --text-muted: #666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background-color: var(--gray);
+            color: #333;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background-color: var(--dark);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+        }
+
+        .navbar-brand {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--amarelo) !important;
+            letter-spacing: 1px;
+        }
+
+        .navbar-brand i {
+            animation: pulsar 1.5s infinite alternate;
+        }
+
+        @keyframes pulsar {
+            from { transform: scale(1); }
+            to   { transform: scale(1.2); }
+        }
+
+        .nav-link {
+            color: white !important;
+            margin-left: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 6px 14px !important;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--dark) !important;
+            background-color: var(--amarelo);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.82)),
+                url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?q=80&w=1200&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            padding: 160px 20px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--amarelo);
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 13px;
+            padding: 6px 18px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            font-weight: 800;
+            color: var(--amarelo);
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 19px;
+            margin-top: 18px;
+            color: #ddd;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            margin-top: 35px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-orcamento {
+            background-color: var(--amarelo);
+            color: var(--dark);
+            font-weight: 700;
+            padding: 15px 38px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            transition: 0.3s;
+            box-shadow: 0 4px 20px rgba(255,195,0,0.4);
+        }
+
+        .btn-orcamento:hover {
+            transform: scale(1.06);
+            background-color: var(--amarelo-hover);
+            color: var(--dark);
+        }
+
+        .btn-outline-hero {
+            border: 2px solid white;
+            color: white;
+            font-weight: 600;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn-outline-hero:hover {
+            background-color: white;
+            color: var(--dark);
+        }
+
+        /* ===== STATS ===== */
+        .stats {
+            background-color: var(--dark-2);
+            padding: 40px 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            color: white;
+        }
+
+        .stat-item h3 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--amarelo);
+            line-height: 1;
+        }
+
+        .stat-item p {
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        /* ===== SERVIÇOS ===== */
+        .services {
+            padding: 90px 20px;
+            background-color: var(--gray);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .section-title .linha {
+            width: 70px;
+            height: 4px;
+            background-color: var(--amarelo);
+            margin: 15px auto 0;
+            border-radius: 10px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: 18px;
+            padding: 45px 25px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            transition: 0.35s;
+            height: 100%;
+            border-bottom: 4px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            border-bottom: 4px solid var(--amarelo);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            width: 85px;
+            height: 85px;
+            background-color: #fff8e1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 22px;
+            transition: 0.3s;
+        }
+
+        .service-card:hover .service-icon {
+            background-color: var(--amarelo);
+        }
+
+        .service-card i {
+            font-size: 38px;
+            color: var(--amarelo);
+            transition: 0.3s;
+        }
+
+        .service-card:hover i {
+            color: var(--dark);
+        }
+
+        .service-card h4 {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* ===== SOBRE ===== */
+        .sobre {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
+            color: white;
+            padding: 90px 20px;
+        }
+
+        .sobre h2 {
+            color: var(--amarelo);
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .sobre p {
+            font-size: 17px;
+            color: #ccc;
+            max-width: 680px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .sobre-lista {
+            list-style: none;
+            padding: 0;
+            margin-top: 35px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .sobre-lista li {
+            background-color: rgba(255,195,0,0.1);
+            border: 1px solid rgba(255,195,0,0.3);
+            color: var(--amarelo);
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ===== DEPOIMENTOS ===== */
+        .depoimentos {
+            padding: 90px 20px;
+            background-color: white;
+        }
+
+        .depoimento-card {
+            background-color: var(--gray);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: left;
+            height: 100%;
+            position: relative;
+            border-left: 5px solid var(--amarelo);
+        }
+
+        .depoimento-card .aspas {
+            font-size: 60px;
+            color: var(--amarelo);
+            line-height: 0.5;
+            font-family: Georgia, serif;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .depoimento-card p {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .depoimento-card .cliente {
+            margin-top: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 15px;
+        }
+
+        .estrelas {
+            color: var(--amarelo);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        /* ===== CONTATO ===== */
+        .contato {
+            padding: 90px 20px;
+            background-color: var(--gray);
+            text-align: center;
+        }
+
+        .contato h2 {
+            margin-bottom: 10px;
+            font-weight: 800;
+            font-size: 40px;
+        }
+
+        .contato-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 45px;
+        }
+
+        .contato-item {
+            background-color: white;
+            border-radius: 16px;
+            padding: 35px 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            min-width: 220px;
+            transition: 0.3s;
+        }
+
+        .contato-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .contato-item i {
+            font-size: 36px;
+            color: var(--amarelo);
+            margin-bottom: 12px;
+        }
+
+        .contato-item p {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--dark);
+            margin: 0;
+        }
+
+        .contato-item span {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ===== WHATSAPP BOTÃO ===== */
+        .whatsapp {
+            position: fixed;
+            width: 65px;
+            height: 65px;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(37,211,102,0.5);
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp::before {
+            content: '';
+            position: absolute;
+            width: 65px;
+            height: 65px;
+            background-color: #25d366;
+            border-radius: 50%;
+            animation: ping 1.5s infinite;
+            z-index: -1;
+        }
+
+        @keyframes ping {
+            0%   { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+
+        .whatsapp:hover {
+            transform: scale(1.12);
+            color: white;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--dark);
+            color: #aaa;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer span {
+            color: var(--amarelo);
+            font-weight: 700;
+        }
+
+        footer .redes {
+            margin-top: 12px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        footer .redes a {
+            color: #aaa;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+
+        footer .redes a:hover {
+            color: var(--amarelo);
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .hero p  { font-size: 16px; }
+            .stat-item h3 { font-size: 32px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+
+            <a class="navbar-brand" href="#">
+                <i class="fa-solid fa-bolt"></i>
+                Elétrica Souza
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicos">Serviços</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#depoimentos">Depoimentos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="inicio">
+        <div class="container">
+
+            <div class="hero-badge">
+                <i class="fa-solid fa-shield-halved"></i>
+                Serviço Garantido
+            </div>
+
+            <h1>ELETRICISTA<br>PROFISSIONAL</h1>
+
+            <p>
+                Segurança, qualidade e confiança para sua residência,
+                comércio e indústria. Atendimento rápido e especializado.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="https://wa.me/5511943729874?text=Olá,%20quero%20um%20orçamento!"
+                   target="_blank" class="btn-orcamento">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Solicitar Orçamento
+                </a>
+                <a href="#servicos" class="btn-outline-hero">
+                    <i class="fa-solid fa-list"></i>
+                    Ver Serviços
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section class="stats">
+        <div class="container">
+            <div class="row g-4">
+
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <h3>+500</h3>
+                        <p>Clientes Atendidos</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <h3>10+</h3>
+                        <p>Anos de Experiência</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <h3>100%</h3>
+                        <p>Satisfação Garantida</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <h3>24h</h3>
+                        <p>Suporte Disponível</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVIÇOS ===== -->
+    <section class="services" id="servicos">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Nossos Serviços</h2>
+                <p>Soluções completas para todas as suas necessidades elétricas</p>
+                <div class="linha"></div>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-plug"></i>
+                        </div>
+                        <h4>Instalações Elétricas</h4>
+                        <p>Instalações residenciais e comerciais com total segurança e conformidade com as normas.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <h4>Iluminação</h4>
+                        <p>Projetos modernos de iluminação interna e externa, incluindo LED e automação.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h4>Manutenção</h4>
+                        <p>Reparos elétricos, troca de fiação e manutenção preventiva para evitar problemas.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-solar-panel"></i>
+                        </div>
+                        <h4>Energia Solar</h4>
+                        <p>Instalação e manutenção de painéis solares para economia na conta de energia.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-charging-station"></i>
+                        </div>
+                        <h4>Carregador Veicular</h4>
+                        <p>Instalação de eletropostos para veículos elétricos em residências e empresas.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <h4>Emergências</h4>
+                        <p>Atendimento emergencial 24 horas para curtos-circuitos, quedas de energia e mais.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SOBRE ===== -->
+    <section class="sobre" id="sobre">
+        <div class="container text-center">
+
+            <h2>Sobre Nós</h2>
+
+            <p>
+                Com mais de 10 anos de experiência, a <strong style="color:white;">Elétrica Souza</strong>
+                oferece serviços elétricos profissionais com atendimento rápido,
+                qualidade e segurança. Trabalhamos com residências, comércios e indústrias,
+                sempre seguindo as normas da ABNT.
+            </p>
+
+            <ul class="sobre-lista">
+                <li><i class="fa-solid fa-check"></i> NR-10 Certificado</li>
+                <li><i class="fa-solid fa-check"></i> ABNT NBR 5410</li>
+                <li><i class="fa-solid fa-check"></i> Garantia nos Serviços</li>
+                <li><i class="fa-solid fa-check"></i> Atendimento Rápido</li>
+                <li><i class="fa-solid fa-check"></i> Orçamento Gratuito</li>
+            </ul>
+
+        </div>
+    </section>
+
+    <!-- ===== DEPOIMENTOS ===== -->
+    <section class="depoimentos" id="depoimentos">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>O que dizem nossos clientes</h2>
+                <p>A satisfação de quem confiou no nosso trabalho</p>
+                <div class="linha"></div>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="depoimento-card">
+                        <div class="estrelas">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="aspas">"</span>
+                        <p>Serviço excelente! Chegaram no horário combinado e fizeram tudo com muita organização. Recomendo!</p>
+                        <div class="cliente">— Carlos M., São Paulo</div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="depoimento-card">
+                        <div class="estrelas">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="aspas">"</span>
+                        <p>Chamei para uma emergência às 22h e em menos de 1 hora já tinham resolvido o problema. Nota 10!</p>
+                        <div class="cliente">— Ana P., Guarulhos</div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="depoimento-card">
+                        <div class="estrelas">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="aspas">"</span>
+                        <p>Instalaram toda a parte elétrica da minha loja. Profissionalismo do início ao fim. Já indiquei para vários amigos.</p>
+                        <div class="cliente">— Roberto L., Osasco</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTATO ===== -->
+    <section class="contato" id="contato">
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Fale Conosco</h2>
+                <p>Estamos prontos para te atender!</p>
+                <div class="linha"></div>
+            </div>
+
+            <div class="contato-cards">
+
+                <div class="contato-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <p>(11) 94372-9874</p>
+                    <span>Ligue agora</span>
+                </div>
+
+                <div class="contato-item">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <p>WhatsApp</p>
+                    <span>Disponível 24h</span>
+                </div>
+
+                <div class="contato-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <p>São Paulo - SP</p>
+                    <span>e Grande SP</span>
+                </div>
+
+            </div>
+
+            <div style="margin-top: 40px;">
+                <a href="https://wa.me/5511943729874?text=Olá,%20quero%20um%20orçamento!"
+                   target="_blank" class="btn-orcamento">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Chamar no WhatsApp
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== BOTÃO WHATSAPP FIXO ===== -->
+    <a href="https://wa.me/5511943729874?text=Olá,%20quero%20um%20orçamento!"
+       class="whatsapp" target="_blank" title="Falar no WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>© 2026 <span>Elétrica Souza</span> — Todos os direitos reservados.</p>
+        <div class="redes">
+            <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Active nav link no scroll -->
+    <script>
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                if (window.scrollY >= section.offsetTop - 80) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+
